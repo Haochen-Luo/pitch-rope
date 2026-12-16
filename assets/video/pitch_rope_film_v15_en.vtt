@@ -1,0 +1,170 @@
+WEBVTT
+
+00:00:00.115 --> 00:00:03.465
+OpenAI’s Astra demo really impressed me.
+
+00:00:03.820 --> 00:00:07.450
+As an AI researcher and composer,
+I had a question.
+
+00:00:07.850 --> 00:00:11.340
+Can frontier models hear
+the distances between notes
+
+00:00:11.360 --> 00:00:13.135
+that give a melody its shape?
+
+00:00:13.570 --> 00:00:17.315
+I'm Haochen, an Oxford CS alum
+working on LLM post-training.
+
+00:00:17.470 --> 00:00:19.650
+So I tried a little experiment.
+
+00:00:20.137 --> 00:00:24.117
+Astra was remarkably good at
+hearing which note was higher.
+
+00:00:24.137 --> 00:00:28.357
+It got the direction right 85% of the time.
+
+00:00:28.837 --> 00:00:31.987
+Hearing exactly how far apart
+they were proved harder.
+
+00:00:32.007 --> 00:00:33.277
+13%.
+
+00:00:34.337 --> 00:00:36.177
+Why does that distance matter?
+
+00:00:36.197 --> 00:00:39.917
+You can recognize a tune
+without naming a single note.
+
+00:00:39.937 --> 00:00:40.557
+Listen.
+
+00:00:40.917 --> 00:00:43.517
+[Piano in C major]
+
+00:00:43.717 --> 00:00:45.607
+Now, six semitones higher.
+
+00:00:45.917 --> 00:00:48.517
+[Piano in F-sharp major]
+
+00:00:48.817 --> 00:00:50.267
+Every note changed.
+
+00:00:50.287 --> 00:00:53.917
+You still knew the tune, because
+the intervals stayed the same.
+
+00:00:54.197 --> 00:00:56.687
+How could a model recognize the same melody,
+
+00:00:56.707 --> 00:00:58.677
+yet still tell the keys apart?
+
+00:00:59.660 --> 00:01:02.515
+I wanted the model to track the shift in pitch
+
+00:01:02.535 --> 00:01:05.090
+while keeping the intervals unchanged.
+
+00:01:06.295 --> 00:01:10.075
+On a log scale, changing key
+shifts every pitch equally.
+
+00:01:10.095 --> 00:01:13.595
+Rotate both notes, and the angle
+between them stays the same.
+
+00:01:13.805 --> 00:01:15.105
+I call it Pitch-RoPE.
+
+00:01:15.125 --> 00:01:17.475
+For melodies, it compares intervals.
+
+00:01:17.495 --> 00:01:20.305
+For individual notes, it
+can also use pitch height.
+
+00:01:20.775 --> 00:01:25.465
+With the same training data, Pitch-RoPE
+raised melodic interval accuracy
+
+00:01:25.485 --> 00:01:27.465
+from 46 to nearly 94 percent.
+
+00:01:28.265 --> 00:01:32.705
+On the same clips, Astra scored
+13% on melodic intervals.
+
+00:01:32.725 --> 00:01:36.055
+Our seven-billion-parameter model scored 92%.
+
+00:01:38.275 --> 00:01:40.215
+Would it work on real instruments?
+
+00:01:40.235 --> 00:01:44.575
+For the music tasks, we trained
+on just four synthetic waveforms.
+
+00:01:44.845 --> 00:01:47.365
+[Real guitar recording]
+
+00:01:47.495 --> 00:01:51.655
+On real guitar recordings, we matched
+melodies and chord progressions
+
+00:01:51.675 --> 00:01:53.365
+about 83% of the time.
+
+00:01:53.385 --> 00:01:56.075
+Standard fine-tuning reached about 57%.
+
+00:01:56.640 --> 00:01:58.570
+[Voice sings two notes, up 11 semitones]
+
+00:01:58.940 --> 00:02:01.040
+[Strings play two notes, down 4 semitones]
+
+00:02:01.615 --> 00:02:04.415
+Across 34 instruments unseen in training,
+
+00:02:04.435 --> 00:02:07.565
+accuracy rose from 55 to 86 percent.
+
+00:02:08.400 --> 00:02:10.710
+The same recipe transferred without retuning.
+
+00:02:10.810 --> 00:02:15.415
+Melodic interval accuracy reached
+67% on Audio Flamingo 3,
+
+00:02:15.465 --> 00:02:17.880
+and 95% on Gemma 4.
+
+00:02:19.370 --> 00:02:21.610
+To me, this is just the beginning
+
+00:02:21.630 --> 00:02:24.360
+of what native audio models
+could learn to hear.
+
+00:02:24.860 --> 00:02:28.150
+I'd love to take this research further
+at a frontier lab,
+
+00:02:28.180 --> 00:02:31.760
+and I'm open to both internships
+and full-time opportunities.
+
+00:02:32.200 --> 00:02:34.550
+You can find the full results in our paper.
+
+00:02:34.590 --> 00:02:37.650
+Feel free to reach out by email
+or on LinkedIn.
