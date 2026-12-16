@@ -1,0 +1,12 @@
+# separate environment for the PitchBench client (eval/pitchbench.py); also needs the native libfluidsynth
+pitchbench==0.1.6
+music21==10.5.2
+pyfluidsynth==1.4.0
+pretty_midi
+mido==1.3.3
+numpy==2.5.5
+pandas
+pyarrow
+scikit-learn
+scipy
+soundfile

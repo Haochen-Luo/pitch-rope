@@ -1,0 +1,44 @@
+# Pitch-RoPE on Qwen2.5-Omni-7B: the configuration of the reported main model (seed 0).
+# Paths come from the root directory (see pitch_rope/paths.py): --root, `root:` here, or $PITCH_ROPE_ROOT.
+method: pitch_rope
+run_name: pitch_rope_7b
+model: Qwen2.5-Omni-7B
+seed: 0
+steps: 8500
+batch_size: 16
+eval_batch_size: 32
+eval_every: 1500
+log_every: 50
+monitor_n: 32
+warmup: 150                 # linear warmup, then cosine to 10 % of the peak over all steps
+chunk_tokens: 8000          # student / teacher forwards: max items x max length per chunk
+
+lr: {lora: 1.0e-4, new: 3.0e-4, gate: 2.0e-3, switch: 1.0e-3}
+
+loss:
+  kl_scrub_weight: 1.0      # KL(scrubbed || intact) on the relational pitch items
+  replay_kl_lambda: 0.5     # KL(p_base || p_model) on replay answers, weight lambda * tau^2
+  replay_kl_tau: 2.0
+
+replay:
+  p: 0.3                    # share of every batch drawn from the replay data
+  mix: {spoken_qa_en: 6, spoken_qa_zh: 3, asr_en: 8, asr_zh: 5, sound: 6, text: 2}
+
+extra_tasks:
+  p: 0.25                   # share of the pitch slots drawn from the counting / note-naming tasks
+
+fusion:
+  rho: 0.5                  # norm cap of the injection relative to the audio token norm
+  inj_scale: rms            # per-dimension RMS of the host audio tokens (computed from the first 2,000 training items)
+  scrub_mutes_poly_on_melodic: true
+  counterfactual_height_p: 1.0   # relational items get the absolute channel of an independent item of the same task
+  abs_scrub_p: 1.0               # note-naming items are always also trained on the scrubbed branch with height on
+
+question_switch:
+  hidden: 32
+  dropout: 0.2
+  weight_decay: 0.05
+  bias: 0.0                 # initial gate logit
+  hc_r: 1.0                 # upper stretch of the hard-concrete gate (1.0: no clamp at the top)
+  sparsity: [0.1, 0.05]     # weights on (gate_rel, gate_abs), applied in stage 2
+  stage2_at: 6500           # gate head re-initialised, sampling and sparsity on from this step

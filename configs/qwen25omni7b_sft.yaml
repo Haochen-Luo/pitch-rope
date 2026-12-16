@@ -1,0 +1,28 @@
+# Same-data SFT baseline on Qwen2.5-Omni-7B: plain LoRA post-training on the same pitch data and replay, no side
+# stream, no question switch (seed 0).
+method: sft
+run_name: sft_7b
+model: Qwen2.5-Omni-7B
+seed: 0
+steps: 8500
+batch_size: 16
+eval_batch_size: 32
+eval_every: 750
+log_every: 50
+monitor_n: 32
+warmup: 150
+chunk_tokens: 8000
+
+lr: {lora: 1.0e-4, new: 3.0e-4, gate: 2.0e-3, switch: 1.0e-3}
+
+loss:
+  kl_scrub_weight: 1.0
+  replay_kl_lambda: 0.5
+  replay_kl_tau: 2.0
+
+replay:
+  p: 0.3
+  mix: {spoken_qa_en: 6, spoken_qa_zh: 3, asr_en: 8, asr_zh: 5, sound: 6, text: 2}
+
+extra_tasks:
+  p: 0.25
