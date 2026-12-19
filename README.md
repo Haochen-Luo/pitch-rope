@@ -2,12 +2,13 @@
 
 Haochen Luo, Qi Liu. *Hearing Notes, Missing Melodies: Why Frontier Audio Models Need Relational Pitch Geometry.*
 
-**[Project page](https://haochen-luo.github.io/pitch-rope/)** · **[Paper (PDF)](https://haochen-luo.github.io/pitch-rope/assets/paper.pdf)** · **[arXiv](https://arxiv.org/abs/2612.25128)**
+**[Project page](https://haochen-luo.github.io/pitch-rope/)** · **[Paper (PDF)](https://haochen-luo.github.io/pitch-rope/assets/paper.pdf)** · **[arXiv](https://arxiv.org/abs/2612.25128)** · **[Weights](https://huggingface.co/HaochenLuo/pitch-rope-qwen2.5-omni-7b)**
 
 Code for Pitch-RoPE on Qwen2.5-Omni-7B: pitch enters the model as a rotation on queries, keys and values
 (log-frequency phases), so relational pitch tokens are exactly invariant to transposition. This repository trains the
 main model (Pitch-RoPE) and the same-data SFT baseline, consolidates the question switch, and evaluates on PitchBench,
-MusicListenBench, the NSynth zero-shot test and general benchmarks. Code only: no weights are included.
+MusicListenBench, the NSynth zero-shot test and general benchmarks. Weights of the evaluated 7B model are on
+[Hugging Face](https://huggingface.co/HaochenLuo/pitch-rope-qwen2.5-omni-7b).
 
 ## Layout of the code
 
@@ -66,13 +67,14 @@ Individual locations can be overridden under `paths:` in a config (see `pitch_ro
 * Replay corpora: `python data/replay/download.py` (LibriSpeech train-clean-100, AISHELL-1, Clotho, Magpie).
 * Benchmarks: PitchBench (`pip install pitchbench==0.1.6`, generates its data on first use), MusicListenBench, general
   benchmarks (`python eval/download_general.py`), the FluidR3_GM soundfont.
-* Released checkpoints (when available): `heads/salience_head.pt` and the run directories (`lora/`, `fusion.pt`,
-  `fusion_config.json`) below `runs/`.
+* Released weights: `hf download HaochenLuo/pitch-rope-qwen2.5-omni-7b --local-dir <root>` places
+  `heads/salience_head.pt` and `runs/pitch_rope_7b_consolidated/` (`lora/`, `fusion.pt`, `fusion_config.json`; the
+  evaluated model, training seed 0) under the root.
 
 ## Three ways to reproduce
 
-**Tier 1, evaluate given weights.** Place the released run directories (`pitch_rope_7b_consolidated`, `sft_7b`) and
-`heads/salience_head.pt` under the root, then run the commands in the table below.
+**Tier 1, evaluate given weights.** Download the released weights (above) into the root, then run the commands in the
+table below with `--run pitch_rope_7b_consolidated`.
 
 **Tier 2, train from prepared data.** Place the prepared `data/synthetic/*` and `data/replay/features` under the root and
 ```
