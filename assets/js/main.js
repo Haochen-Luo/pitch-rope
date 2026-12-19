@@ -106,6 +106,73 @@ var peaks={"chord_g_major.mp3":[2.5,[55,100,83,97,72,64,71,55,64,48,55,44,45,49,
     ['play','ended','pause','timeupdate','seeked','error'].forEach(function(name){audio.addEventListener(name,sync)});
     sync();
   });
+// Each diagram plays its own test item. Cue times follow the two phrases.
+  document.querySelectorAll('.tune').forEach(function (panel) {
+    var button=panel.querySelector('.tune-play'), status=button.querySelector('.tune-status');
+    var notes=button.querySelectorAll('.pitch-dot'), labels=Array.from(status.childNodes);
+    // optional second view of the same notes (the pitch circle): it mirrors the play state of this diagram
+    var mirror=panel.dataset.echo?document.querySelector('.tune-echo[data-echo="'+panel.dataset.echo+'"]'):null;
+    var echoes=mirror?mirror.querySelectorAll('[data-note]'):[];
+    function reflect(){if(mirror)['first-active','repeat-active','lifted'].forEach(function(c){mirror.classList.toggle(c,panel.classList.contains(c))})}
+    var cues=panel.dataset.times.split(',').map(Number), stops=panel.dataset.stops.split(',').map(Number);
+    var half=cues.length/2, audio=new Audio(), frame=0, last=-2;
+    audio.preload='none';
+    audio.src=panel.dataset.audio;
+    audio.volume=Number(panel.dataset.volume);
+    function paint(){
+      var t=audio.currentTime, i=-1;
+      while(i+1<cues.length && t>=cues[i+1]) i++;
+      var repeat=i>=half;
+      if(t>=stops[repeat?1:0]) i=-1;
+      if(i!==last){
+        last=i;
+        panel.classList.toggle('first-active',!repeat && i>=0);
+        panel.classList.toggle('repeat-active',repeat && i>=0);
+        notes.forEach(function(note,j){note.classList.toggle('sounding',i===j)});
+        echoes.forEach(function(e){e.classList.toggle('sounding',Number(e.dataset.note)===i)});
+      }
+      panel.classList.toggle('lifted',t>=cues[half]-.44);
+      reflect();
+      frame=requestAnimationFrame(paint);
+    }
+    function stop(){
+      last=-2;
+      cancelAnimationFrame(frame);
+      panel.classList.remove('first-active','repeat-active','lifted');
+      notes.forEach(function(note){note.classList.remove('sounding')});
+      echoes.forEach(function(e){e.classList.remove('sounding')});
+      reflect(); if(mirror)mirror.classList.remove('playing');
+      button.setAttribute('aria-pressed','false');
+    }
+    audio.addEventListener('play',function(){
+      if(current!==audio){audio.pause();return}
+      if(!status.childElementCount) status.replaceChildren(...labels);
+      button.setAttribute('aria-pressed','true');
+      if(mirror)mirror.classList.add('playing');
+      cancelAnimationFrame(frame);
+      paint();
+    });
+    audio.addEventListener('pause',stop);
+    audio.addEventListener('ended',stop);
+    audio.addEventListener('error',function(){stop();status.textContent='Tap to retry'});
+    button.addEventListener('click',function(){
+      if(!audio.paused){audio.pause();return}
+      if(current!==audio){halt();audio.currentTime=0}
+      film.pause(); current=audio;
+      audio.play().catch(function(e){if(e.name!=='AbortError'){stop();status.textContent='Tap to retry'}});
+    });
+  });
+  var shortDialog=document.querySelector('.short-dialog'), shortFilm=shortDialog.querySelector('video');
+  var shortOpen=document.querySelector('.short-open');   // the hero button was removed on 12-19; the dialog stays
+  if(shortOpen) shortOpen.addEventListener('click',function(){
+    halt(); film.pause();
+    shortDialog.showModal(); shortFilm.currentTime=0;
+    shortFilm.play().catch(function(){ /* Native controls remain available. */ });
+  });
+  shortDialog.querySelector('button').addEventListener('click',function(){shortDialog.close()});
+  shortDialog.addEventListener('click',function(e){if(e.target===shortDialog)shortDialog.close()});
+  shortDialog.addEventListener('close',function(){shortFilm.pause()});
+
   var menu=document.querySelector('.menu'),nav=document.querySelector('.topnav');
   function toggleNav(show){menu.setAttribute("aria-expanded",String(show));nav.classList.toggle('open',show)}
   menu.onclick=function(){toggleNav(!nav.classList.contains('open'))};
@@ -311,9 +378,11 @@ var peaks={"chord_g_major.mp3":[2.5,[55,100,83,97,72,64,71,55,64,48,55,44,45,49,
         var large = gap > 6 ? 1 : 0;
         el("path", { d: "M" + (cx + rr * Math.cos(a0)) + "," + (cy + rr * Math.sin(a0)) + " A" + rr + "," + rr + " 0 " + large + " 1 " + (cx + rr * Math.cos(a1)) + "," + (cy + rr * Math.sin(a1)),
           fill: "none", stroke: GAPCOL[gap], "stroke-width": gap === 5 ? 2 : 3.2, "stroke-linecap": "round" }, g);
-        var lp = pt((p0 + p1) / 2, R + 31);
-        el("text", { x: lp[0], y: lp[1] + 2, "text-anchor": "middle", "font-size": 17, "font-weight": 700, fill: GAPCOL[gap] }, g, String(gap));
-        el("text", { x: lp[0], y: lp[1] + 15, "text-anchor": "middle", "font-size": 10.5, fill: GAPCOL[gap] }, g, "semitones");
+        var lp = pt((p0 + p1) / 2, R + 31), side = Math.cos(ang((p0 + p1) / 2)), anchor = "middle";
+        // a label beside the dial starts just outside the arc, so its text never runs back over the circle
+        if (Math.abs(side) > 0.8) { anchor = side > 0 ? "start" : "end"; lp[0] = cx + (side > 0 ? 1 : -1) * (R + 13); }
+        el("text", { x: lp[0], y: lp[1] + 2, "text-anchor": anchor, "font-size": 17, "font-weight": 700, fill: GAPCOL[gap] }, g, String(gap));
+        el("text", { x: lp[0], y: lp[1] + 15, "text-anchor": anchor, "font-size": 10.5, fill: GAPCOL[gap] }, g, "semitones");
       }
       el("polygon", { points: P.pcs.map(function (p) { return pt(p, R).join(","); }).join(" "), fill: "rgba(38,108,125,0.09)", stroke: "none" }, g);
       for (var e = 0; e < 3; e++) {   // each side coloured by its gap, like its arc: the colours swap sides in the mirror
@@ -323,7 +392,10 @@ var peaks={"chord_g_major.mp3":[2.5,[55,100,83,97,72,64,71,55,64,48,55,44,45,49,
       P.pcs.forEach(function (p) {
         var d = pt(p, R), l = pt(p, R - 15);
         el("circle", { cx: d[0], cy: d[1], r: 4.5, fill: C.ours }, g);
-        el("text", { x: l[0], y: l[1] + 5, "text-anchor": "middle", "font-size": 14.5, "font-weight": 650, fill: C.ink }, g, NM[p]);
+        var acc = NM[p].length > 1;
+        el("text", { x: l[0] - (acc ? 3.5 : 0), y: l[1] + 5, "text-anchor": "middle", "font-size": 14.5, "font-weight": 650, fill: C.ink }, g, NM[p].charAt(0));
+        // the flat is drawn, not typed: symbol fonts differ per system and left a gap or an overlap
+        if (acc) el("path", { d: "M0,-11V0.4C2.4,-0.6 4.6,-2.4 4.6,-4.3C4.6,-6.6 1.6,-6.6 0,-4.4", transform: "translate(" + (l[0] + 3.4) + "," + (l[1] + 4.6) + ")", fill: "none", stroke: C.ink, "stroke-width": 1.45, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
       });
       mats.push({ cx: cx, pcs: P.pcs });
     });
@@ -425,7 +497,7 @@ var peaks={"chord_g_major.mp3":[2.5,[55,100,83,97,72,64,71,55,64,48,55,44,45,49,
   }
   function transferChart(id,models){
     var host=add('table','cross',document.getElementById(id));
-    host.setAttribute('aria-label','Accuracy on full PitchBench tasks, same-data fine-tuning to Pitch-RoPE');
+    host.setAttribute('aria-label','Accuracy on full PitchBench tasks, standard SFT to Pitch-RoPE');
     var header=host.createTHead().insertRow();
     ['Task','NVIDIA Audio Flamingo 3','Google Gemma 4 E4B'].forEach(function(name,i){
       var th=add('th','',header,name);th.scope='col';
@@ -463,7 +535,7 @@ var peaks={"chord_g_major.mp3":[2.5,[55,100,83,97,72,64,71,55,64,48,55,44,45,49,
     ab("Chord quality", "ten kinds", 10, [12.9, 14.6, 56.1]),
     ab("34 unseen instruments", "eight relational tasks", 0, [54.5, 57.2, 85.5]),
     ab("Chord matching", "real guitar recordings", 50, [56.4, 57.8, 83.1])
-  ], [['sft','Same-data fine-tuning'],['nogeo','Side stream without geometry'],['ours','Pitch-RoPE']]);
+  ], [['sft','Standard SFT'],['nogeo','Side stream without geometry'],['ours','Pitch-RoPE']]);
   transferChart("chart-backbones", [
     [5.1, 67.4, 12.5, 66.4, 12.5, 56.2],
     [10.6, 95.3, 13.4, 80.6, 10.4, 56.2]
@@ -508,10 +580,16 @@ var peaks={"chord_g_major.mp3":[2.5,[55,100,83,97,72,64,71,55,64,48,55,44,45,49,
   }
 })();
 
-/* Listen is folded by default; open it when someone jumps to it */
-(function(){
-  var fold=document.getElementById('listen-fold'); if(!fold) return;
-  function openIfListen(){ if(location.hash==='#listen') fold.open=true; }
-  document.querySelectorAll('a[href="#listen"]').forEach(function(a){ a.addEventListener('click',function(){ fold.open=true; }); });
-  window.addEventListener('hashchange',openIfListen); openIfListen();
+// "Test your ears" is folded by default; the button opens or closes it.
+(function () {
+  var t = document.querySelector('.peek-toggle');
+  if (!t) return;
+  var box = document.getElementById(t.getAttribute('aria-controls')), label = t.querySelector('span');
+  t.addEventListener('click', function () {
+    var open = t.getAttribute('aria-expanded') !== 'true';
+    t.setAttribute('aria-expanded', String(open));
+    box.classList.toggle('open', open);
+    label.textContent = open ? 'Show fewer clips' : 'Show all clips';
+    if (!open) box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
 })();

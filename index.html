@@ -4,28 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hearing Notes, Missing Melodies — Pitch-RoPE</title>
-<meta name="description" content="Frontier audio models hear single notes but not the intervals between them. Pitch-RoPE adds relational pitch geometry to an audio language model, trained on four synthetic waveforms.">
+<meta name="description" content="Can AI hear the same melody in a different key? Listen to two examples and see how Pitch-RoPE encodes relative pitch in native audio models.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hearing Notes, Missing Melodies: Why Frontier Audio Models Need Relational Pitch Geometry">
-<meta property="og:description" content="Frontier audio models name single notes, yet score below 20% on intervals and chords. Pitch-RoPE closes the gap with relational pitch geometry.">
+<meta property="og:description" content="Hear one note change, then hear a tune in a new key. Pitch-RoPE adds relative pitch to native audio models with zero extra context tokens.">
 <meta property="og:image" content="https://haochen-luo.github.io/pitch-rope/assets/img/og_preview.png">
 <meta property="og:url" content="https://haochen-luo.github.io/pitch-rope/">
 <link rel="canonical" href="https://haochen-luo.github.io/pitch-rope/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hearing Notes, Missing Melodies">
-<meta name="twitter:description" content="Frontier audio models hear the notes, not the distance between them. Pitch-RoPE fixes it with geometry.">
+<meta name="twitter:description" content="Can AI hear the same melody in a different key? Try the melody demo and compare model responses on real guitar.">
 <meta name="twitter:image" content="https://haochen-luo.github.io/pitch-rope/assets/img/og_preview.png">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=31323bf61b">
+<link rel="stylesheet" href="assets/css/hero-idea.css?v=3078099763">
+<link rel="stylesheet" href="assets/css/hero-clip.css?v=21fd374bf8">
 </head>
 <body>
 
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a class="brand" href="#top"><span class="signature" aria-hidden="true"><i style="--h:32%"></i><i style="--h:67%"></i><i style="--h:48%"></i><i style="--h:100%"></i><i style="--h:45%"></i><i style="--h:72%"></i><i style="--h:38%"></i></span>Pitch-RoPE</a>
     <nav aria-label="Sections" class="topnav" id="sections">
       <a href="#listen">Listen</a>
       <a href="#geometry">Geometry</a>
@@ -40,88 +41,150 @@
 
 <!-- ============================== Hero ============================== -->
 <section class="hero wrap">
-  <div class="intro"><div class="intro-text">
-  <h1 class="headline"><span class="kicker">Hearing Notes, Missing Melodies</span><span class="thesis">Why <em class="hl">frontier audio models</em> need relational pitch geometry</span></h1>
-  <figure class="pitch-results">
-    <figcaption>Melodic interval accuracy <span>PitchBench · audio only · no tools</span></figcaption>
-    <div class="matched">
-      <div class="model" style="--end:13.3%"><span>GPT-6.3 Astra</span><span class="scale"></span><b>13.3%</b></div>
-      <div class="model" style="--start:6.7%;--end:92.2%"><span>Qwen2.5-Omni-7B <em class="plus">+ Pitch-RoPE</em></span><span class="scale"><span class="lift"></span><span class="gain-below">+85.5 pts</span></span><b>92.2%</b></div>
+  <div class="intro">
+    <div class="music-title">
+      <h1 class="headline"><span class="thesis">Pitch-RoPE gives audio models a <em class="hl">musician’s ear:</em></span></h1>
+      <p class="subline">Hearing <b>intervals</b> and recognizing <b>melodies</b> in different keys.</p>
     </div>
-    <div class="transfer-link">
-      <span class="trial"><strong>Transfers to other audio models</strong><span class="org">from NVIDIA and Google</span></span>
-      <div class="model" style="--start:4.2%;--end:67.4%"><span>Audio Flamingo 3 <em class="plus">+ Pitch-RoPE</em></span><span class="scale"><span class="lift"></span><span class="gain-below">+63.2 pts</span></span><b>67.4%</b></div>
-      <div class="model" style="--start:4.2%;--end:95.3%"><span>Gemma 4 E4B <em class="plus">+ Pitch-RoPE</em></span><span class="scale"><span class="lift"></span><span class="gain-below">+91.1 pts</span></span><b>95.3%</b></div>
+    <div class="bio card-note" aria-label="About Haochen">
+      <p>Hi, I’m <a class="me" href="https://haochen-luo.github.io/" target="_blank" rel="noopener" title="Haochen Luo’s homepage">Haochen</a>, an <b>Oxford CS</b> alum and HKU PhD student working on <b>300B+ LLM post-training</b>. I’ve been composing since I was 13.</p>
+      <p>I’m currently exploring <span class="seek">research internships and <span class="nowrap">full-time roles at <b>frontier labs</b></span></span>. Happy to chat with anyone about this work or collaborations over <a class="mail" href="mailto:haochen.luo@outlook.com">email</a>.</p>
     </div>
-  </figure>
-  <div class="pills">
-    <div class="paper-links"><a class="pill pill-primary" id="arxiv-link" href="https://arxiv.org/abs/2612.25128">arXiv</a><a class="pill" href="mailto:haochen.luo@outlook.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6"/></svg>Contact</a>
-    <a class="pill" href="https://github.com/Haochen-Luo/pitch-rope" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>Code</a></div>
-    <a class="pill" href="#film"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5v15l13-7.5Z" fill="currentColor" stroke-width="1.3"/></svg>Overview video</a>
-  </div>
-  <div class="bio card-note" aria-label="About Haochen">
-    <p>Hi, I’m <a class="me" href="https://scholar.google.com/citations?user=ZtAX1okAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Haochen Luo on Google Scholar">Haochen</a>, an <b>Oxford CS</b> alum and HKU PhD student working on <b>300B+ LLM post-training</b>. I’ve been composing since I was 13.</p>
-    <p>I’m currently exploring <span class="seek">research internships and full-time roles at <b>frontier labs</b></span>. Happy to chat with anyone about this work or collaborations over <a class="mail" href="mailto:haochen.luo@outlook.com">email</a>.</p>
-  </div>
-  </div>
-  <figure class="score">
-    <canvas id="orbit" width="1200" height="1120" role="slider" tabindex="0" aria-label="Transpose a perfect fifth" aria-description="Both notes and the folds rotate together, keeping the angle fixed. Turn the dial (on touch screens, drag sideways) or use the arrow keys to change the key." aria-valuemin="-12" aria-valuemax="12" aria-valuenow="0" aria-valuetext="C4 to G4" aria-describedby="orbit-caption"></canvas>
-    <figcaption class="motif" id="orbit-caption"><button type="button" class="sound-toggle sound-pill" id="orbit-sound" role="switch" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M7.5 5.5v13l11-6.5z" fill="currentColor"/><path class="spk" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path class="waves" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="mute" d="M15.5 9.8l4.4 4.4M19.9 9.8l-4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="sound-label">Play “Twinkle, Twinkle”</span></button><span class="drag-hint"><span aria-hidden="true">↻</span> Turn the dial to change key</span><span class="motif-line"><b>Do do sol sol</b>: a perfect fifth, the same angle in every key.</span><span class="credit">From <i>Hearing Notes, Missing Melodies</i> <span class="credit-who">by <a href="https://scholar.google.com/citations?user=ZtAX1okAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Haochen Luo on Google Scholar">Haochen Luo</a> and Qi&nbsp;Liu</span></span></figcaption>
-  </figure>
+    <section class="melody v4 v5" id="listen" aria-label="Two guitar examples">
+      <p class="eyebrow"><span>The test</span>A guitar melody, then the same melody in a new key</p>
+      <div class="tune-pair">
+          <span hidden></span><div class="tune" data-echo="transposed" data-times="0.1,0.6311,0.8967,1.1623,1.5606,2.5969,3.128,3.3936,3.6592,4.0575" data-stops="1.959,4.456" data-audio="assets/audio/melody/guitar-1372.flac" data-volume="0.5">
+            <button type="button" class="tune-play" aria-pressed="false" aria-label="Play or pause guitar 2. Different key, same melody" aria-describedby="description-2">
+              <span class="tune-title"><i aria-hidden="true"></i><span>Play the clip</span></span>
+              <span class="tune-status" aria-hidden="true"><span>Original</span> → <span>All notes +5 semitones</span></span>
+              <svg viewBox="0 0 362 154" aria-hidden="true" fill="none">
+                <g class="ink-band"><path d="M21,118.111C53,118.111 69,124.661 101,124.661C133,124.661 149,105.011 181,91.9107C213,78.8107 229,66.6464 261,59.1607C293,51.675 309,46.0607 341,46.0607" opacity="0.17"/><path d="M21,115.771C53,115.771 69,122.321 101,122.321C133,122.321 149,102.671 181,89.5714C213,76.4714 229,64.3071 261,56.8214C293,49.3357 309,43.7214 341,43.7214" opacity="0.20"/><path d="M21,113.432C53,113.432 69,119.982 101,119.982C133,119.982 149,100.332 181,87.2321C213,74.1321 229,61.9679 261,54.4821C293,46.9964 309,41.3821 341,41.3821" opacity="0.23"/><path d="M21,111.093C53,111.093 69,117.643 101,117.643C133,117.643 149,97.9929 181,84.8929C213,71.7929 229,59.6286 261,52.1429C293,44.6571 309,39.0429 341,39.0429" opacity="0.26"/><path d="M21,108.754C53,108.754 69,115.304 101,115.304C133,115.304 149,95.6536 181,82.5536C213,69.4536 229,57.2893 261,49.8036C293,42.3179 309,36.7036 341,36.7036" opacity="0.29"/><path d="M21,106.414C53,106.414 69,112.964 101,112.964C133,112.964 149,93.3143 181,80.2143C213,67.1143 229,54.95 261,47.4643C293,39.9786 309,34.3643 341,34.3643" opacity="0.32"/><path d="M21,104.075C53,104.075 69,110.625 101,110.625C133,110.625 149,90.975 181,77.875C213,64.775 229,52.6107 261,45.125C293,37.6393 309,32.025 341,32.025" opacity="0.34"/><path d="M21,101.736C53,101.736 69,108.286 101,108.286C133,108.286 149,88.6357 181,75.5357C213,62.4357 229,50.2714 261,42.7857C293,35.3 309,29.6857 341,29.6857" opacity="0.37"/><path d="M21,99.3964C53,99.3964 69,105.946 101,105.946C133,105.946 149,86.2964 181,73.1964C213,60.0964 229,47.9321 261,40.4464C293,32.9607 309,27.3464 341,27.3464" opacity="0.40"/><path d="M21,97.0571C53,97.0571 69,103.607 101,103.607C133,103.607 149,83.9571 181,70.8571C213,57.7571 229,45.5929 261,38.1071C293,30.6214 309,25.0071 341,25.0071" opacity="0.43"/><path d="M21,94.7179C53,94.7179 69,101.268 101,101.268C133,101.268 149,81.6179 181,68.5179C213,55.4179 229,43.2536 261,35.7679C293,28.2821 309,22.6679 341,22.6679" opacity="0.46"/><path d="M21,92.3786C53,92.3786 69,98.9286 101,98.9286C133,98.9286 149,79.2786 181,66.1786C213,53.0786 229,40.9143 261,33.4286C293,25.9429 309,20.3286 341,20.3286" opacity="0.49"/><path d="M21,90.0393C53,90.0393 69,96.5893 101,96.5893C133,96.5893 149,76.9393 181,63.8393C213,50.7393 229,38.575 261,31.0893C293,23.6036 309,17.9893 341,17.9893" opacity="0.52"/></g>
+                <g class="first-phrase"><path class="melodic-line" d="M21,120.45C53,120.45 69,127 101,127C133,127 149,107.35 181,94.25C213,81.15 229,68.9857 261,61.5C293,54.0143 309,48.4 341,48.4"/><g class="pitch-dot" transform="translate(21 120.45)"><circle class="halo" r="10"/><circle r="4.8"/></g><g class="pitch-dot" transform="translate(101 127)"><circle class="halo" r="10"/><circle r="4.8"/></g><g class="pitch-dot" transform="translate(181 94.25)"><circle class="halo" r="10"/><circle r="4.8"/></g><g class="pitch-dot" transform="translate(261 61.5)"><circle class="halo" r="10"/><circle r="4.8"/></g><g class="pitch-dot" transform="translate(341 48.4)"><circle class="halo" r="10"/><circle r="4.8"/></g></g>
+                <g class="new-phrase"><path class="melodic-line" d="M21,87.7C53,87.7 69,94.25 101,94.25C133,94.25 149,74.6 181,61.5C213,48.4 229,36.2357 261,28.75C293,21.2643 309,15.65 341,15.65"/><g class="pitch-dot" transform="translate(21 87.7)"><circle class="halo" r="10"/><circle r="4.8"/></g><g class="pitch-dot" transform="translate(101 94.25)"><circle class="halo" r="10"/><circle r="4.8"/></g><g class="pitch-dot" transform="translate(181 61.5)"><circle class="halo" r="10"/><circle r="4.8"/></g><g class="pitch-dot" transform="translate(261 28.75)"><circle class="halo" r="10"/><circle r="4.8"/></g><g class="pitch-dot" transform="translate(341 15.65)"><circle class="halo" r="10"/><circle r="4.8"/></g></g>
+                <g class="steps original"><text class="nm" x="261" y="77.5">i</text><text class="nm" x="341" y="64.4">j</text><text class="interval" x="61" y="143.725">−1</text><text class="interval" x="141" y="130.625">+5</text><text class="interval" x="221" y="97.875">+5</text><text class="interval" x="301" y="74.95">+2</text></g>
+                <g class="steps higher"><text class="nm" x="261" y="12.5">i</text><text class="nm" x="341" y="-0.6">j</text><text class="interval" x="61" y="69.975">−1</text><text class="interval" x="141" y="56.875">+5</text><text class="interval" x="221" y="24.125">+5</text><text class="interval" x="301" y="1.2">+2</text></g>
+              </svg>
+            </button>
+            <span class="visually-hidden" id="description-2">All five notes rise by five semitones. Both times the steps are minus one, plus five, plus five, plus two.</span>
+            <div class="heard"><p class="said-h">Same melody?</p><ul class="said" aria-label="Model answers, one run per model"><li><span class="who">GPT-6.3 Astra</span><span class="verdict miss"><i aria-hidden="true">×</i>Different<span class="visually-hidden"> (incorrect)</span></span></li><li class="ours"><span class="who">Pitch-RoPE</span><span class="verdict hit"><i aria-hidden="true">✓</i>Same<span class="visually-hidden"> (correct)</span></span></li></ul><p class="said-note">One clip, one answer each. Scores over all 51 pairs: Recognize melodies.</p></div>
+          </div>
+      </div>
+      <section class="idea dial-light tune-echo" data-echo="transposed" aria-label="Core idea: a key change becomes a rotation">
+        <p class="eyebrow core"><span>Core idea</span><strong>A key change becomes <em>a rotation</em></strong></p>
+        <div class="idea-body">
+          <figure class="dial-fig"><svg class="dial" viewBox="-3 -11 256 262" role="img" aria-label="A pitch dial. Two notes point in two directions. After the key change both have turned by five semitones, and the angle between them is the same."><defs><radialGradient id="dial-face" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#fffefb"/><stop offset=".72" stop-color="#faf8f2"/><stop offset="1" stop-color="#f1eee5"/></radialGradient><linearGradient id="dial-wedge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f8fa2" stop-opacity=".34"/><stop offset="1" stop-color="#266c7d" stop-opacity=".16"/></linearGradient><radialGradient id="dial-face-dark" cx="50%" cy="36%" r="70%"><stop offset="0" stop-color="#34383d"/><stop offset=".6" stop-color="#1d1f23"/><stop offset="1" stop-color="#121316"/></radialGradient><linearGradient id="dial-bezel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfcf8"/><stop offset=".5" stop-color="#d9d6cc"/><stop offset="1" stop-color="#a9a69b"/></linearGradient><linearGradient id="dial-wedge-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd6e6" stop-opacity=".5"/><stop offset="1" stop-color="#3aa3b8" stop-opacity=".22"/></linearGradient><filter id="dial-shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#4d483b" flood-opacity=".16"/></filter></defs><circle class="d-bezel" cx="125" cy="125" r="85.5" filter="url(#dial-shadow)"/><circle class="d-face" cx="125" cy="125" r="85"/><circle class="d-face-dark" cx="125" cy="125" r="81"/><circle class="d-ring" cx="125" cy="125" r="73.5"/><path class="d-minor" d="M204.56,133.36L207.74,133.7M203.25,141.63L206.38,142.3M201.08,149.72L204.13,150.71M198.08,157.54L201.01,158.84M189.72,172.02L192.31,173.9M184.45,178.53L186.83,180.67M178.53,184.45L180.67,186.83M172.02,189.72L173.9,192.31M157.54,198.08L158.84,201.01M149.72,201.08L150.71,204.13M141.63,203.25L142.3,206.38M133.36,204.56L133.7,207.74M116.64,204.56L116.3,207.74M108.37,203.25L107.7,206.38M100.28,201.08L99.29,204.13M92.46,198.08L91.16,201.01M77.98,189.72L76.1,192.31M71.47,184.45L69.33,186.83M65.55,178.53L63.17,180.67M60.28,172.02L57.69,173.9M51.92,157.54L48.99,158.84M48.92,149.72L45.87,150.71M46.75,141.63L43.62,142.3M45.44,133.36L42.26,133.7M45.44,116.64L42.26,116.3M46.75,108.37L43.62,107.7M48.92,100.28L45.87,99.29M51.92,92.46L48.99,91.16M60.28,77.98L57.69,76.1M65.55,71.47L63.17,69.33M71.47,65.55L69.33,63.17M77.98,60.28L76.1,57.69M92.46,51.92L91.16,48.99M100.28,48.92L99.29,45.87M108.37,46.75L107.7,43.62M116.64,45.44L116.3,42.26M133.36,45.44L133.7,42.26M141.63,46.75L142.3,43.62M149.72,48.92L150.71,45.87M157.54,51.92L158.84,48.99M172.02,60.28L173.9,57.69M178.53,65.55L180.67,63.17M184.45,71.47L186.83,69.33M189.72,77.98L192.31,76.1M198.08,92.46L201.01,91.16M201.08,100.28L204.13,99.29M203.25,108.37L206.38,107.7M204.56,116.64L207.74,116.3"/><path class="d-major" d="M201.6,125L208.2,125M191.34,163.3L197.05,166.6M163.3,191.34L166.6,197.05M125,201.6L125,208.2M86.7,191.34L83.4,197.05M58.66,163.3L52.95,166.6M48.4,125L41.8,125M58.66,86.7L52.95,83.4M86.7,58.66L83.4,52.95M125,48.4L125,41.8M163.3,58.66L166.6,52.95M191.34,86.7L197.05,83.4"/><g class="old-pair"><path class="d-wedge" d="M125,125L75,125A50,50 0 0 1 100,81.7Z"/><path class="d-arc" d="M75,125A50,50 0 0 1 100,81.7"/><text class="d-step" x="70.87" y="93.75">+2</text><g class="d-hand" data-note="3"><path d="M125,125L54,125"/><circle cx="54" cy="125" r="4.7"/></g><text class="d-name" x="29.5" y="125">i</text><g class="d-hand" data-note="4"><path d="M125,125L89.5,63.51"/><circle cx="89.5" cy="63.51" r="4.7"/></g><text class="d-name" x="77.25" y="42.29">j</text></g><g class="d-turn"><path class="arc" d="M14.15,119.19A111,111 0 0 1 212.47,56.66"/><path class="head" d="M217.7,63.36L208.27,56.59L213.42,52.57Z"/><text x="93.17" y="6.19">+5</text></g><g class="new-pair"><path class="d-wedge" d="M125,125L168.3,100A50,50 0 0 1 168.3,150Z"/><path class="d-arc" d="M168.3,100A50,50 0 0 1 168.3,150"/><text class="d-step" x="187.5" y="125">+2</text><g class="d-hand" data-note="8"><path d="M125,125L186.49,89.5"/><circle cx="186.49" cy="89.5" r="4.7"/></g><text class="d-name" x="207.71" y="77.25">i</text><g class="d-hand" data-note="9"><path d="M125,125L186.49,160.5"/><circle cx="186.49" cy="160.5" r="4.7"/></g><text class="d-name" x="207.71" y="172.75">j</text></g><circle class="d-hub" cx="125" cy="125" r="5.2"/><circle class="d-pin" cx="125" cy="125" r="1.7"/></svg><figcaption>Notes <i>i</i> and <i>j</i> above, before and after the key change</figcaption></figure>
+          <div class="idea-text">
+            <ol>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="#c9c6bb" stroke-width="1.2"/><path d="M12,12L17.6,5.6" stroke="#266c7d" stroke-width="2" stroke-linecap="round"/><circle cx="17.6" cy="5.6" r="2.3" fill="#266c7d"/><circle cx="12" cy="12" r="1.6" fill="#121212"/></svg><p><b>Each note is a direction</b>, given by its <span class="nowrap">log-frequency</span>.</p></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2,14.5A8,8 0 0 1 17.6,6.3" fill="none" stroke="#266c7d" stroke-width="1.8" stroke-linecap="round" stroke-dasharray=".1 3.3"/><path d="M20.6,8.9L15.4,7.9L18.9,4.2Z" fill="#266c7d"/></svg><p><b>A key change rotates all notes</b> by the same angle.</p></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5,19L18.5,19A13.5,13.5 0 0 0 14.5,9.5Z" fill="#266c7d" fill-opacity=".22"/><path d="M19,19L5,19L15,9" fill="none" stroke="#266c7d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>Angles between notes are preserved</b>, and so is the melody.</p></li>
+            </ol>
+            <p class="identity" aria-label="R of phi i plus Delta, transposed, times R of phi j plus Delta, equals R of phi j minus phi i"><span class="eq"><i>R</i>(<i>φ<sub>i</sub></i> + <em>Δ</em>)<sup>⊤</sup> <i>R</i>(<i>φ<sub>j</sub></i> + <em>Δ</em>) = <i>R</i>(<i>φ<sub>j</sub></i> − <i>φ<sub>i</sub></i>)</span><span class="eq-note"><i>φ</i>: a note’s log-frequency. <em>Δ</em>: the key change, which cancels in attention.</span></p>
+          </div>
+        </div>
+      </section>
+    </section>
+    <div class="intro-text">
+      <div class="recognition" role="group" aria-label="Melody and interval recognition">
+        <p class="problem">Frontier audio models hear notes well, yet often lose a melody in a new key.</p>
+        <figure class="ability pitch-results">
+          <figcaption><a href="#listen">Recognize melodies</a><span>Same melody in a new key?</span></figcaption>
+        <div class="matched">
+          <div class="model" style="--end:47.1%"><span>GPT-6.3 Astra</span><span class="scale"></span><b>47.1%</b></div>
+          <div class="model" style="--start:0%;--end:88.2%"><span class="ours-name">Pitch-RoPE (7B)</span><span class="scale"><span class="lift"></span></span><b>88.2%</b></div>
+        </div>
+        </figure>
+        <figure class="ability pitch-results">
+          <figcaption><a href="#interval-scores">Understand intervals</a><span>How many semitones apart?</span></figcaption>
+        <div class="matched">
+          <div class="model" style="--end:13.3%"><span>GPT-6.3 Astra</span><span class="scale"></span><b>13.3%</b></div>
+          <div class="model" style="--start:0%;--end:92.2%"><span class="ours-name">Pitch-RoPE (7B)</span><span class="scale"><span class="lift"></span></span><b>92.2%</b></div>
+        </div>
+        </figure>
+        <p class="rec-note">Pitch-RoPE (7B) = Qwen2.5-Omni-7B + Pitch-RoPE. Both answer from audio alone, no tools.</p>
+      </div>
+      <div class="pills">
+        <div class="paper-links"><a class="pill pill-primary" id="arxiv-link" href="https://arxiv.org/abs/2612.25128">arXiv</a><a class="pill" href="mailto:haochen.luo@outlook.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6"/></svg>Contact</a>
+        <a class="pill" href="https://github.com/Haochen-Luo/pitch-rope" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>Code</a></div>
+        <a class="pill" href="#film"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5v15l13-7.5Z" fill="currentColor" stroke-width="1.3"/></svg>Overview video</a>
+      </div>
+    </div>
   </div>
 
-  <div class="overview"><figure class="film" id="film">
-    <video controls playsinline preload="none" poster="assets/video/pitch_rope_film_poster.jpg">
+  <div class="overview" id="film">
+  <figure class="film">
+    <video aria-labelledby="film-title" controls playsinline preload="none" poster="assets/video/pitch_rope_film_poster.jpg">
       <source src="assets/video/pitch_rope_film_v15.mp4" type="video/mp4">
       <track kind="captions" src="assets/video/pitch_rope_film_v15_en.vtt" srclang="en" label="English">
     </video>
     <figcaption class="rnote" aria-live="polite">
-      <span class="film-info">A short overview, with English captions.</span>
+      <span class="film-info">Video overview · English captions</span>
       <span class="film-contact" hidden>Connect with Haochen <a href="mailto:haochen.luo@outlook.com">Email</a> · <a href="https://www.linkedin.com/in/haochen-luo-3a1290188/" target="_blank" rel="noopener">LinkedIn</a></span>
     </figcaption>
   </figure>
 
   <div class="tldr">
-    <p class="story">Audio models hear notes, <span class="hl">not intervals</span>.</p>
-    <p><a class="demo-link" href="https://www.youtube.com/watch?v=DGDYHz6j2-8" target="_blank" rel="noopener">OpenAI’s <span class="nowrap">GPT-6.3</span> Astra demo</a> on audio understanding really impressed me, and I wanted to know: can it natively hear how far apart two notes are? In our tests, Astra correctly tells which of two notes is higher <b>85.0%</b> of the time, but gets the exact interval right only <b class="low">13.3%</b> <span class="nowrap">of the time.</span></p>
-    <p><b class="claim">Music lives in intervals.</b> Play a tune in a new key and every note changes, yet you still recognize it, because the distances between notes stay the same.</p>
-    <p><b>Pitch-RoPE</b> turns each interval into an angle. Change the key and both notes rotate together, so the angle between them stays fixed.</p>
+    <h2 class="story" id="film-title">How Pitch-RoPE turns <span class="hl">musical intervals</span> into angles</h2>
+    <p>I was impressed by <a class="demo-link" href="https://www.youtube.com/watch?v=DGDYHz6j2-8" target="_blank" rel="noopener">OpenAI’s <span class="nowrap">GPT-6.3</span> Astra demo</a>. As a composer, I wanted to know how precisely it could hear the steps in a melody.</p>
+    <p>Astra identified the higher note <b>85.0%</b> of the time. Asked for the exact number of semitones, it scored <b>13.3%</b>.</p>
+    <p><b>Pitch-RoPE</b> maps each note to a direction. Change the key and both notes rotate together, preserving the angle between them. The model gets this interval information without extra context tokens.</p>
   </div></div>
 
   <div class="teaser">
     <h3 class="teaser-title">Compare intervals and chords across models</h3>
+    <div class="model-comparison" id="interval-scores">
+      <figure class="pitch-results">
+        <figcaption>How far apart are two notes? <span>PitchBench · exact interval · no tools</span></figcaption>
+        <div class="matched">
+          <div class="model" style="--end:13.3%"><span>GPT-6.3 Astra</span><span class="scale"></span><b>13.3%</b></div>
+          <div class="model" style="--start:6.7%;--end:92.2%"><span>Qwen2.5-Omni-7B <em class="plus">+ Pitch-RoPE</em></span><span class="scale"><span class="lift"></span><span class="gain-below">+85.5 pts vs released 7B</span></span><b>92.2%</b></div>
+        </div>
+        <div class="transfer-link">
+          <span class="trial"><strong>Transfers to other audio models</strong><span class="org">from NVIDIA and Google</span></span>
+          <div class="model" style="--start:4.2%;--end:67.4%"><span>Audio Flamingo 3 <em class="plus">+ Pitch-RoPE</em></span><span class="scale"><span class="lift"></span><span class="gain-below">+63.2 pts</span></span><b>67.4%</b></div>
+          <div class="model" style="--start:4.2%;--end:95.3%"><span>Gemma 4 E4B <em class="plus">+ Pitch-RoPE</em></span><span class="scale"><span class="lift"></span><span class="gain-below">+91.1 pts</span></span><b>95.3%</b></div>
+        </div>
+      </figure>
+    </div>
     <figure>
       <figcaption class="rsub">Exact answers (%).</figcaption>
       <div class="chart" id="chart-frontier"></div>
-      <p class="rnote">The PitchBench authors reported the † scores and 91.6% for Qwen-3.5 Omni Plus on single-note naming. Both fine-tuned variants use the same data, steps and adapter. We report their three-run means.</p>
+      <p class="rnote">The PitchBench authors reported the † scores and 91.6% for Qwen-3.5 Omni Plus on single-note naming. Standard supervised fine-tuning (SFT) and Pitch-RoPE use identical training data, step counts and adapter settings. We report their three-run means.</p>
     </figure>
   </div>
 
 </section>
 
 <!-- ============================== Listen ============================== -->
-<section id="listen" class="band">
+<section id="more-listening" class="band">
   <div class="wrap">
-  <details class="listen-fold" id="listen-fold">
-    <summary>
-      <span class="lf-text"><span class="eyebrow">Listen</span><span class="lf-title">Test your ears</span><span class="lf-sub">A quick listening game with real test items. Guess first, then reveal the answers.</span></span>
-      <span class="lf-btn"><span class="lf-open">Start listening</span><span class="lf-close">Close</span></span>
-    </summary>
-
-    <div class="cards">
+  <h2>Test your ears</h2>
+  <p class="lf-sub">Try more clips from the evaluations, then reveal the answers.</p>
+      <div class="peek" id="ears-peek">
+      <div class="cards">
 
       <article class="card">
-        <header><span class="tag">PitchBench · melodic interval</span><h3>How many semitones?</h3></header>
-        <div class="player" data-src="assets/audio/interval_nine_semitones.mp3"><button class="play" aria-label="Play">▶</button><div class="bar"><span></span></div><span class="time">0:11</span></div>
+        <header><span class="tag">PitchBench · melodic contour</span><h3>Up or down, note by note?</h3></header>
+        <div class="duo">
+          <div><div class="player" data-src="assets/audio/contour_3_notes.mp3"><button class="play" aria-label="Play">▶</button><div class="bar"><span></span></div></div><p class="cap">Three notes</p></div>
+          <div><div class="player" data-src="assets/audio/contour_8_notes.mp3"><button class="play" aria-label="Play">▶</button><div class="bar"><span></span></div></div><p class="cap">Eight notes</p></div>
+        </div>
         <details class="reveal">
           <summary>Reveal the answers</summary>
-          <p class="truth">Answer: <b>9 semitones up</b> (C4 to A4, electric keyboard).</p>
+          <p class="truth">Three notes: <b>down, up</b>. Eight notes: <b>up, down, up, up, up, up, up</b>.</p>
           <ul class="answers">
-            <li class="wrong"><span class="who">GPT-6.3 Astra</span><span class="what">7</span></li>
-            <li class="wrong"><span class="who">Same-data fine-tuning</span><span class="what">−3</span></li>
-            <li class="right"><span class="who">Pitch-RoPE</span><span class="what">9</span></li>
+            <li class="wrong"><span class="who">GPT-6.3 Astra, eight notes</span><span class="what">down, up, down, up, …</span></li>
+            <li class="wrong"><span class="who">Standard SFT, eight notes</span><span class="what">up, down, up, down, …</span></li>
+            <li class="right"><span class="who">Pitch-RoPE, eight notes</span><span class="what">up, down, up, up, up, up, up</span></li>
           </ul>
-          <p class="note">On the 60 official items we tested, GPT-6.3 Astra identified 0 of 27 intervals of eight semitones or more. Pitch-RoPE answers 9 in all three training runs.</p>
+          <div class="mini-bars" aria-label="GPT-6.3 Astra contour accuracy by length">
+            <p class="mini-title">GPT-6.3 Astra, contour accuracy by length</p>
+            <div class="mb"><span class="mb-lab">3 notes</span><span class="mb-bar red" style="--v:80"></span><span class="mb-val">80.0%</span></div>
+            <div class="mb"><span class="mb-lab">4 notes</span><span class="mb-bar red" style="--v:53.3"></span><span class="mb-val">53.3%</span></div>
+            <div class="mb"><span class="mb-lab">6 notes</span><span class="mb-bar red" style="--v:53.3"></span><span class="mb-val">53.3%</span></div>
+            <div class="mb"><span class="mb-lab">8 notes</span><span class="mb-bar red" style="--v:33.3"></span><span class="mb-val">33.3%</span></div>
+          </div>
+          <p class="note">Telling which of two notes is higher does not add up to following a melody. Pitch-RoPE gets the eight-note clip right in all three training runs; standard SFT gets it wrong in all three.</p>
         </details>
       </article>
 
@@ -136,7 +199,7 @@
           <p class="truth">Chord A is <b>G major</b> (G B D), chord B is <b>G minor</b> (G B♭ D). Only the middle note differs, by one semitone.</p>
           <ul class="answers">
             <li class="wrong"><span class="who">GPT-6.3 Astra</span><span class="what">minor · dom7</span></li>
-            <li class="wrong"><span class="who">Same-data fine-tuning</span><span class="what">sus2 · major</span></li>
+            <li class="wrong"><span class="who">Standard SFT</span><span class="what">sus2 · major</span></li>
             <li class="right"><span class="who">Pitch-RoPE</span><span class="what">major · minor</span></li>
           </ul>
           <p class="note">Over ten kinds of chord, GPT-6.3 Astra scores 10.0%, the chance level, and recognises none of the six major triads it was given. Major and minor triads share the same set of interval classes. Pitch-RoPE distinguishes them using all three notes together.</p>
@@ -144,27 +207,17 @@
       </article>
 
       <article class="card">
-        <header><span class="tag">PitchBench · melodic contour</span><h3>Up or down, note by note?</h3></header>
-        <div class="duo">
-          <div><div class="player" data-src="assets/audio/contour_3_notes.mp3"><button class="play" aria-label="Play">▶</button><div class="bar"><span></span></div></div><p class="cap">Three notes</p></div>
-          <div><div class="player" data-src="assets/audio/contour_8_notes.mp3"><button class="play" aria-label="Play">▶</button><div class="bar"><span></span></div></div><p class="cap">Eight notes</p></div>
-        </div>
+        <header><span class="tag">PitchBench · melodic interval</span><h3>How many semitones?</h3></header>
+        <div class="player" data-src="assets/audio/interval_nine_semitones.mp3"><button class="play" aria-label="Play">▶</button><div class="bar"><span></span></div><span class="time">0:11</span></div>
         <details class="reveal">
           <summary>Reveal the answers</summary>
-          <p class="truth">Three notes: <b>down, up</b>. Eight notes: <b>up, down, up, up, up, up, up</b>.</p>
+          <p class="truth">Answer: <b>9 semitones up</b> (C4 to A4, electric keyboard).</p>
           <ul class="answers">
-            <li class="wrong"><span class="who">GPT-6.3 Astra, eight notes</span><span class="what">down, up, down, up, …</span></li>
-            <li class="wrong"><span class="who">Same-data fine-tuning, eight notes</span><span class="what">up, down, up, down, …</span></li>
-            <li class="right"><span class="who">Pitch-RoPE, eight notes</span><span class="what">up, down, up, up, up, up, up</span></li>
+            <li class="wrong"><span class="who">GPT-6.3 Astra</span><span class="what">7</span></li>
+            <li class="wrong"><span class="who">Standard SFT</span><span class="what">−3</span></li>
+            <li class="right"><span class="who">Pitch-RoPE</span><span class="what">9</span></li>
           </ul>
-          <div class="mini-bars" aria-label="GPT-6.3 Astra contour accuracy by length">
-            <p class="mini-title">GPT-6.3 Astra, contour accuracy by length</p>
-            <div class="mb"><span class="mb-lab">3 notes</span><span class="mb-bar red" style="--v:80"></span><span class="mb-val">80.0%</span></div>
-            <div class="mb"><span class="mb-lab">4 notes</span><span class="mb-bar red" style="--v:53.3"></span><span class="mb-val">53.3%</span></div>
-            <div class="mb"><span class="mb-lab">6 notes</span><span class="mb-bar red" style="--v:53.3"></span><span class="mb-val">53.3%</span></div>
-            <div class="mb"><span class="mb-lab">8 notes</span><span class="mb-bar red" style="--v:33.3"></span><span class="mb-val">33.3%</span></div>
-          </div>
-          <p class="note">Telling which of two notes is higher does not add up to following a melody. Pitch-RoPE gets the eight-note clip right in all three training runs; same-data fine-tuning gets it wrong in all three.</p>
+          <p class="note">On the 60 official items we tested, GPT-6.3 Astra identified 0 of 27 intervals of eight semitones or more. Pitch-RoPE answers 9 in all three training runs.</p>
         </details>
       </article>
 
@@ -189,16 +242,16 @@
           <summary>Reveal the answers</summary>
           <p class="truth">Both pairs are <b>the same</b>.</p>
           <ul class="answers">
-            <li class="wrong"><span class="who">Same-data fine-tuning</span><span class="what">different · different</span></li>
+            <li class="wrong"><span class="who">Standard SFT</span><span class="what">different · different</span></li>
             <li class="right"><span class="who">Pitch-RoPE</span><span class="what">same · same</span></li>
           </ul>
           <div class="cmp">
             <div class="cmp-row head"><span></span><span>melody</span><span>chords</span></div>
-            <div class="cmp-row"><span>Same-data fine-tuning</span><span>56.9</span><span>56.4</span></div>
+            <div class="cmp-row"><span>Standard SFT</span><span>56.9</span><span>56.4</span></div>
             <div class="cmp-row red"><span>GPT-6.3 Astra</span><span>70.0</span><span>72.7</span></div>
             <div class="cmp-row ours"><span>Pitch-RoPE</span><span>82.9</span><span>83.1</span></div>
           </div>
-          <p class="note">Accuracy (%) on the real-guitar test of MusicListenBench; the two models trained by us are means of three runs. Task training used no music recording at all.</p>
+          <p class="note">The MusicListenBench real-guitar test includes 150 melody pairs. For both Qwen2.5-Omni-7B variants, accuracy (%) is averaged over three runs. Task training used no music recording at all.</p>
         </details>
       </article>
 
@@ -224,8 +277,9 @@
       </article>
 
     </div>
+      </div>
+      <button type="button" class="peek-toggle" aria-expanded="false" aria-controls="ears-peek"><span>Show all clips</span><i aria-hidden="true"></i></button>
     <p class="rnote">Frontier model answers come from official PitchBench results or our own tests of GPT-6.3 Astra on the same clips without tools.</p>
-  </details>
   </div>
 </section>
 
@@ -269,15 +323,15 @@
     <p class="lede">On <b>34 instruments unseen in training</b>, the same 7B model scored <b>57.2%</b> without pitch geometry and <b>85.5%</b> with it.</p>
 
     <div class="result">
-      <p class="rsub"><b>Ablation.</b> The same 7B model, data, pitch front end and layers, with only the rotations and the bispectrum removed; compared at step 6,500, three runs each. Same-data fine-tuning is shown for reference.</p>
+      <p class="rsub"><b>Ablation.</b> The same 7B model, data, pitch front end and layers, with only the rotations and the bispectrum removed; compared at step 6,500, three runs each. Standard SFT is shown for reference.</p>
       <div class="chart" id="chart-ablation"></div>
     </div>
 
     <div class="result transfer" id="transfer">
       <h3>The same jump on two other audio models</h3>
-      <p class="rsub">We used the Qwen2.5-Omni-7B settings unchanged on Audio Flamingo 3 and Gemma 4 E4B. We compared Pitch-RoPE with standard fine-tuning on the same data for 8,500 steps. Full PitchBench sample, one run per setting.</p>
+      <p class="rsub">We used the Qwen2.5-Omni-7B settings unchanged on Audio Flamingo 3 and Gemma 4 E4B. We compared Pitch-RoPE with standard fine-tuning using identical training data for 8,500 steps. Full PitchBench sample, one run per setting.</p>
       <div class="chart" id="chart-backbones"></div>
-      <p class="rnote">Accuracy (%) from same-data fine-tuning → Pitch-RoPE. Gains are in percentage points.</p>
+      <p class="rnote">Accuracy (%) from standard SFT → Pitch-RoPE. Gains are in percentage points.</p>
     </div>
     <div class="result benchmarks">
       <h3>Speech and general audio stay intact</h3>
@@ -314,17 +368,21 @@
   </div>
 </section>
 
+<dialog class="short-dialog" aria-label="Two guitar examples">
+  <div><b>Same melody?</b><button type="button" aria-label="Close video">×</button></div>
+  <video controls playsinline preload="none" src="assets/video/two-guitars.mp4?v=ce5e5c49e3" aria-label="In the first guitar clip, one note rises by four semitones. In the second, every note rises by five semitones and the melody stays the same."></video>
+</dialog>
 </main>
 
 <footer class="footer">
   <div class="wrap">
-    <p><b>Audio credits.</b> The piano in the opening demo uses the Salamander Grand Piano by Alexander Holm (CC BY 3.0). PitchBench clips are rendered with the official PitchBench generator and the FluidR3_GM soundfont (MIT). Guitar clips come from MusicListenBench (Apache-2.0), whose real-recording audio is derived from GuitarSet (CC BY-NC 4.0). Training clips are generated by us from four synthetic waveforms.</p>
+    <p><b>Audio credits.</b> The guitar examples on this page and in the 15-second demo use GuitarSet via MusicListenBench and NSynth acoustic guitar samples (Engel et al., 2017, CC BY 4.0). PitchBench clips are rendered with the official PitchBench generator and the FluidR3_GM soundfont (MIT). The GuitarSet clips come from MusicListenBench (Apache-2.0), whose real-recording audio is derived from GuitarSet (CC BY-NC 4.0). Training clips are generated by us from four synthetic waveforms.</p>
     <p><b>Video credits.</b> The overview opens with a short excerpt from OpenAI’s GPT-6.3 Astra demo. Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0). Guitar excerpt: GuitarSet via MusicListenBench (CC BY-NC 4.0). Voice and strings are selected NSynth examples (Engel et al., 2017).</p>
     <p>© 2026 Haochen Luo and Qi Liu</p>
   </div>
 </footer>
 
-<script src="assets/js/main.js"></script>
-<script src="assets/js/hero.js"></script>
+<script src="assets/js/main.js?v=170a90ebbd"></script>
+<script src="assets/js/hero.js?v=b9d228f848"></script>
 </body>
 </html>

@@ -1,0 +1,75 @@
+/* Preview D (minimal first screen). Loaded after hero-preview-c.css. Merge into style.css if approved. */
+/* left: three-row bars */
+.recognition.r3{gap:clamp(10px,1.9vh,16px)}
+.bars3{margin:0;display:grid;gap:5px}
+.bars3 figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin-bottom:3px}
+.bars3 figcaption strong{font:600 clamp(17px,3.75cqw,22px)/1.16 var(--heading);letter-spacing:-.035em;color:var(--ink)}
+.bars3 figcaption span{font:400 13px/1.3 var(--sans);letter-spacing:0;color:var(--muted)}
+.b3{display:grid;grid-template-columns:14.6em minmax(0,1fr) 3.4em;align-items:center;gap:10px;font-size:clamp(13.5px,2.6cqw,15px);line-height:1.25;color:var(--body)}
+.b3 .t{height:6px;background:#e9e7de;border-radius:1px;overflow:hidden}
+.b3 .t i{display:block;height:100%;width:var(--v);background:#b7786f;border-radius:0 1px 1px 0}
+.b3 b{font:600 clamp(15px,2.9cqw,18px)/1.1 var(--heading);letter-spacing:-.04em;text-align:right;font-variant-numeric:tabular-nums;color:var(--body)}
+.b3.sft .t i{background:#9dbcc5}
+.b3.ours{color:var(--purple);font-weight:600}
+.b3.ours .t{height:8px}
+.b3.ours .t i{background:var(--purple)}
+.b3.ours b{color:var(--purple);font-size:clamp(17px,3.4cqw,21px);font-weight:650}
+.bars-note{margin:1px 0 0;font-size:12px;line-height:1.4;color:var(--muted);text-wrap:pretty}
+@media(prefers-reduced-motion:no-preference){.b3 .t i{animation:grow .7s var(--ease) both;transform-origin:left}}
+@container(max-width:430px){
+ .b3{grid-template-columns:minmax(0,1fr) auto;gap:3px 8px}
+ .b3 .t{grid-column:1/-1;grid-row:2}
+}
+/* right: one clip, answers beside the diagram */
+.v5 .tune-pair{display:block}
+.v5 .tune{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:0 5%;align-items:end}
+.v5 .tune-play{flex:none}
+.v5 .tune-play svg,.v5 .tune:first-child svg{margin-top:0;padding-top:12px}
+.v5 .tune>.visually-hidden{position:absolute}
+.heard{min-width:0}
+.said-h{margin:0 0 4px;padding-left:8px;font:600 10.5px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8a887e}
+.said-note{margin:6px 0 0;padding-left:8px;font-size:11.5px;line-height:1.35;color:var(--muted)}
+.v5 .said{margin:0}
+.v5 .said li{grid-template-columns:minmax(0,1fr) 6.4em;gap:8px}
+.v5 .said .verdict{justify-self:start}
+/* the control example, further down the page */
+.tune-aside{margin-top:12px;max-width:440px;container-type:inline-size}
+.tune-aside .tune{display:grid;gap:8px}
+.tune-aside .tune-play svg{max-height:150px}
+.tune-aside .said{list-style:none;margin:0;padding:0;display:grid;gap:1px;font-size:13.5px;line-height:1.2}
+.tune-aside .said li{display:grid;grid-template-columns:minmax(0,1fr) 7em;align-items:center;padding:4.5px 8px;border-radius:7px}
+.tune-aside .said .who{color:var(--muted)}
+.tune-aside .said .ours{background:#e3ede8;color:#205e49;font-weight:600}
+.tune-aside .said .ours .who{color:inherit}
+.tune-aside .steps{font-size:13px}
+@media(max-width:520px){
+ .v5 .tune{grid-template-columns:1fr;gap:10px}
+}
+/* the right column now has room: let the idea card breathe */
+.melody.v5{justify-content:flex-start}
+/* the idea card takes the remaining height; its dial grows into it */
+.v5 .idea{margin-top:clamp(14px,2.4vh,22px);flex:1 1 auto;display:flex;flex-direction:column}
+.v5 .idea-body{flex:1 1 auto}
+.v5 .idea{padding:clamp(12px,2.2vh,20px) 18px clamp(13px,2.4vh,22px)}
+.v5 .eyebrow.core{margin-bottom:clamp(8px,1.8vh,16px)}
+.v5 .dial{max-width:clamp(160px,31vh,250px)}
+.v5 .idea-text ol{gap:clamp(9px,1.7vh,14px)}
+.v5 .idea-text li p{font-size:clamp(13.5px,2.9cqw,15.5px)}
+.v5 .identity{margin-top:clamp(11px,2vh,16px);padding:10px 13px 10px}
+.v5 .tune-play svg,.v5 .tune:first-child svg{padding-top:14px}
+/* the clip header: play title and key line on one row */
+.v5 .tune-play{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:16px;row-gap:4px}
+.v5 .tune-status{padding-left:0;align-self:center}
+.v5 .tune-play svg{flex:0 0 100%}
+.v5 .tune-pair{margin-top:clamp(4px,1vh,10px)}
+/* header row spans the full width; the diagram leaves room on the right for the answers */
+.v5 .tune{--ans:38%;--gap:5%;grid-template-columns:minmax(0,1fr) var(--ans);column-gap:var(--gap)}
+.v5 .tune-play{grid-column:1/-1;grid-row:1}
+.v5 .tune-play svg{flex:0 0 auto;width:calc(100% - var(--ans) - var(--gap))}
+.v5 .heard{grid-column:2;grid-row:1;align-self:end;position:relative;z-index:1}
+@media(max-width:520px){
+ .v5 .tune-play svg{width:100%}
+ .v5 .heard{grid-column:1/-1;grid-row:2}
+}
+.v5 .dial{max-width:clamp(170px,36vh,290px)}
+@media(min-width:521px){.v5 .idea-body{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 4%}}
